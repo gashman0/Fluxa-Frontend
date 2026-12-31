@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import {
   Route,
   createBrowserRouter,
@@ -56,28 +55,7 @@ const router = createBrowserRouter(
 );
 
 const App = () => {
-  const [showPreloader, setShowPreloader] = useState(false);
-
-  useEffect(() => {
-    const hasSeenPreloader = sessionStorage.getItem("fluxa-preloader");
-
-    if (!hasSeenPreloader) {
-      setShowPreloader(true);
-
-      const timer = setTimeout(() => {
-        setShowPreloader(false);
-
-        sessionStorage.setItem("fluxa-preloader", "true");
-      }, 100);
-
-      return () => clearTimeout(timer);
-    }
-  }, []);
-
-  if (showPreloader) {
-    return <Preloader />;
-  }
-
+  
   return <RouterProvider router={router} />;
 };
 
