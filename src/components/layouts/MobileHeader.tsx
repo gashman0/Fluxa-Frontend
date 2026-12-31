@@ -2,57 +2,36 @@ import { Menu, Bell } from "lucide-react";
 
 interface MobileHeaderProps {
   onMenuClick: () => void;
+  onNotificationsClick?: () => void;
 }
 
-const MobileHeader = ({onMenuClick}: MobileHeaderProps) => {
-  return (
-    <header
-      className="
-        sticky top-0 z-40
-        flex items-center justify-between
-        border-b border-[#FFF8CA]/10
-        bg-[#2D120D]/95
-        px-4 py-4
-        backdrop-blur-md
-      "
-    >
-      {/* Menu */}
-      <button
-        className="
-          flex items-center justify-center
-          rounded-lg
-          p-2
-          text-[#FFF8CA]
-          hover:bg-[#3A1A14]
-        "
-        onClick={onMenuClick}
-      >
-        <Menu size={22} />
-      </button>
+const iconButton =
+  "grid h-11 w-11 place-items-center rounded-full border border-[#642409] bg-black text-[#FFF8CA] transition active:scale-90 active:border-[#ff8a5c] active:shadow-[0_0_20px_rgba(255,106,61,.6)] motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff8a5c]";
 
-      {/* Logo */}
-      <div className="flex items-center gap-2">
-        <img
-          src="/Group.svg"
-          alt="Fluxa"
-          className="h-8 w-auto"
-        />
-      </div>
+const MobileHeader = ({ onMenuClick, onNotificationsClick }: MobileHeaderProps) => (
+  <header className="sticky top-0 z-40 flex items-center justify-between bg-[#1a0806]/85 px-4 py-3 pt-[calc(0.75rem+env(safe-area-inset-top))] backdrop-blur-xl">
+    <button type="button" aria-label="Open menu" onClick={onMenuClick} className={iconButton}>
+      <Menu aria-hidden size={20} />
+    </button>
 
-      {/* Search */}
-      <button
-        className="
-          flex items-center justify-center
-          rounded-lg
-          p-2
-          text-[#FFF8CA]
-          hover:bg-[#3A1A14]
-        "
-      >
-        <Bell size={20} />
-      </button>
-    </header>
-  );
-};
+    {/* Logo inside a radar ring */}
+    <span className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-full p-[2px]">
+      <span
+        aria-hidden
+        className="absolute inset-0 bg-[conic-gradient(transparent_60%,#ff8a5c)] motion-safe:animate-[spin_3s_linear_infinite]"
+      />
+      <span className="relative grid h-full w-full place-items-center rounded-full bg-black">
+        <img src="/Group.svg" alt="Fluxa" className="h-6 w-6" />
+      </span>
+    </span>
+
+    <button type="button" aria-label="Notifications" onClick={onNotificationsClick} className={iconButton}>
+      <Bell aria-hidden size={19} />
+    </button>
+
+    {/* Ember edge */}
+    <span aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#ff8a5c] to-transparent" />
+  </header>
+);
 
 export default MobileHeader;
